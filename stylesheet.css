@@ -26,6 +26,20 @@
     background-color: rgba(255, 255, 255, 0.15);
 }
 
+.clipboard-history-delete-all {
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.clipboard-history-delete-all:hover {
+    background-color: rgba(255, 80, 80, 0.25);
+}
+
+.clipboard-history-delete-all:insensitive {
+    color: rgba(255, 255, 255, 0.35);
+}
+
 .clipboard-history-row {
     spacing: 4px;
 }
@@ -49,4 +63,19 @@
 
 .clipboard-history-delete:hover {
     background-color: rgba(255, 80, 80, 0.25);
+}
+
+.clipboard-history-pin {
+    color: rgba(255, 255, 255, 0.4);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.clipboard-history-pin:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.clipboard-history-pin:checked {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.15);
 }
