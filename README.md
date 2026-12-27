@@ -9,17 +9,23 @@ A Windows-style clipboard history popup for GNOME Shell. Press **Super+V**, pick
 
 ## Features
 
-- **Super+V** opens a popup with your last 20 copied texts, newest first.
+- **Super+V** opens a popup with your last 20 copied texts, newest first. The list shows 5 entries at a time and scrolls for the rest.
 - Click an entry to copy it **and** auto-paste it into the window you were just working in.
-- Delete individual entries with the 🗑 button, or close the popup with the × button or a click outside it.
-- Popup opens right next to your mouse cursor instead of always in the same spot on screen.
-- No dependencies, no background service beyond the extension itself — just GJS and GNOME Shell APIs (`St`, `Clutter`, `Meta`, `GLib`).
+- **Pin** entries with 🖈︎ to keep them: pinned entries aren't pushed out when the list grows past 20, and **Delete all** leaves them alone.
+- Delete individual entries with the 🗑 button, or all unpinned ones with **Delete all**.
+- Close the popup with **Esc**, the × button, or a click outside it.
+- The popup opens next to your mouse cursor instead of always in the same spot on screen.
+- No dependencies and no background service beyond the extension itself — just GJS and GNOME Shell APIs (`St`, `Clutter`, `Meta`, `GLib`, `Shell`).
 
 ## Requirements
 
-- GNOME Shell 50 (tested on Ubuntu 26.04, Wayland).
+- GNOME Shell 50.1 (tested on Ubuntu 26.04, Wayland).
 
 ## Installation
+
+### Download
+
+Available at [extensions.gnome.org](https://extensions.gnome.org/extension/10400/clipboard-history/).
 
 ### Manual (from source)
 
@@ -35,16 +41,12 @@ Then log out and back in (GNOME Shell only picks up new extension code on relogi
 gnome-extensions enable clipboard-history@Diyar1877
 ```
 
-### extensions.gnome.org
-
-Submitted and pending review at [extensions.gnome.org](https://extensions.gnome.org).
-
 ## Usage
 
 1. Copy some text as usual (Ctrl+C, selection, whatever).
 2. Press **Super+V** to open the history popup.
-3. Click an entry to paste it into the field you were last using, or click the 🗑 to remove it from history.
-4. Press **Super+V** again, click ×, or click outside the popup to close it without pasting.
+3. Click an entry to paste it into the field you were last using, click 🗑 to remove it from history, or click 🖈︎ to pin it so it stays.
+4. Press **Super+V** again, press **Esc**, click ×, or click outside the popup to close it without pasting.
 
 ### Changing the keybinding
 
@@ -54,7 +56,7 @@ The shortcut is stored as a normal GSettings key, so it can be remapped like any
 gsettings set org.gnome.shell.extensions.clipboard-history toggle-clipboard-history "['<Super>c']"
 ```
 
-> Note: by default, `<Super>v` is bound to GNOME's notification tray. Free it up first by rebinding the tray shortcut, e.g.:
+> **Note:** By default, `<Super>v` is bound to GNOME's notification tray. Free it up first by rebinding the tray shortcut, e.g.:
 >
 > ```bash
 > gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>m']"
